@@ -19,7 +19,18 @@
       <a href="https://abhayyadav0090.github.io/portfolio/" target="_blank">Portfolio ↗</a>
       <a href="https://abhayyadav0090.github.io/portfolio2/" target="_blank">Portfolio 2 ↗</a>
     </div>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="https://abhayyadav0090.github.io/MERN-Practice/">← Back</a>
+    <a href="HTML.html">HTML</a>
+    <a href="CSS.html" class="active">CSS</a>
+    <a href="JS.html">JavaScript</a>
+    <a href="https://abhayyadav0090.github.io/portfolio/" target="_blank">Portfolio ↗</a>
+    <a href="https://abhayyadav0090.github.io/portfolio2/" target="_blank">Portfolio 2 ↗</a>
+  </div>
 
   <div class="page-hero">
     <div class="page-hero-inner">
@@ -343,6 +354,14 @@
   </footer>
 
   <script>
+    const hBtn = document.getElementById('hamburger');
+    const mNav = document.getElementById('mobileNav');
+    if (hBtn && mNav) {
+      hBtn.addEventListener('click', () => {
+        const open = mNav.classList.toggle('open');
+        hBtn.setAttribute('aria-expanded', String(open));
+      });
+    }
     const reveals = document.querySelectorAll('.reveal');
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((e, i) => {
